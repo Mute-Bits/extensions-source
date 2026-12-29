@@ -6,6 +6,7 @@ import android.os.Build
 import androidx.preference.ListPreference
 import androidx.preference.PreferenceScreen
 import eu.kanade.tachiyomi.multisrc.madara.Madara
+import eu.kanade.tachiyomi.source.ConfigurableSource
 import keiyoushi.annotation.Source
 import keiyoushi.network.answerWebShield
 import keiyoushi.utils.getPreferences
@@ -20,7 +21,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 @Source
-abstract class MangalekNet : Madara() {
+abstract class MangalekNet : Madara(), ConfigurableSource {
 
     override val filterNonMangaItems get() = false
 
@@ -43,7 +44,6 @@ abstract class MangalekNet : Madara() {
         preferences.getString(PREF_IMAGE_QUALITY, "80")?.toIntOrNull() ?: 80
 
     override fun setupPreferenceScreen(screen: PreferenceScreen) {
-        super.setupPreferenceScreen(screen)
         ListPreference(screen.context).apply {
             key = PREF_IMAGE_QUALITY
             title = "Image Download Compression"
