@@ -13,6 +13,8 @@ keiyoushi {
     source {
         name = "MangalekNet (Compressed)"
         lang = "ar"
-        baseUrl("https://mangaleknet.com")
+        baseUrl {
+            mirrors("https://mangaleknet.com")
+        }
     }
 }
